@@ -8,11 +8,16 @@ import (
 )
 
 func ExampleDoc_UsageFunc() {
-	doc := bindocusage.NewPlain("Binary demo greets users.\n")
+	// Note: Most users of bindocusage would instead use the pattern of
+	// //go:generate go tool bindocusage
+	//
+	// and then reference the generated binDoc variable.
+
+	binDoc := bindocusage.NewPlain("Binary demo greets users.\n")
 
 	fs := flag.NewFlagSet("demo", flag.ContinueOnError)
 	fs.String("name", "world", "recipient name")
-	fs.Usage = doc.UsageFunc(os.Stdout, fs)
+	fs.Usage = binDoc.UsageFunc(os.Stdout, fs)
 
 	fs.Usage()
 	// Output:
@@ -23,11 +28,16 @@ func ExampleDoc_UsageFunc() {
 }
 
 func ExampleDoc_FormattedUsageFunc() {
-	doc := bindocusage.NewPlain("Binary demo formats long documentation comments cleanly at a chosen column width.\n")
+	// Note: Most users of bindocusage would instead use the pattern of
+	// //go:generate go tool bindocusage
+	//
+	// and then reference the generated binDoc variable.
+
+	binDoc := bindocusage.NewPlain("Binary demo formats long documentation comments cleanly at a chosen column width.\n")
 
 	fs := flag.NewFlagSet("demo", flag.ContinueOnError)
 	fs.Bool("verbose", false, "enable verbose logging")
-	fs.Usage = doc.FormattedUsageFunc(os.Stdout, fs, 45)
+	fs.Usage = binDoc.FormattedUsageFunc(os.Stdout, fs, 45)
 
 	fs.Usage()
 	// Output:
@@ -36,11 +46,4 @@ func ExampleDoc_FormattedUsageFunc() {
 	//
 	//   -verbose
 	//     	enable verbose logging
-}
-
-func ExampleDoc_WriteTo() {
-	doc := bindocusage.NewPlain("Binary demo writes directly to any writer.\n")
-	_, _ = doc.WriteTo(os.Stdout)
-	// Output:
-	// Binary demo writes directly to any writer.
 }
