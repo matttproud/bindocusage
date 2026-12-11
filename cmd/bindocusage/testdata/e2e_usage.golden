@@ -1,0 +1,11 @@
+Binary sampleapp demonstrates end-to-end generation and runtime rendering
+for binary documentation comments using go generate and flag.FlagSet.
+
+# Examples
+
+Run sampleapp with -h for raw usage text or -format for reflowed prose.
+
+[binary documentation comment]: https://go.dev/doc/comment#cmd
+
+  -format
+    	write godoc-formatted documentation

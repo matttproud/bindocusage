@@ -1,0 +1,11 @@
+Binary demo reads a Go package comment and emits structured usage output for command line tools.
+
+# Details
+
+This follows the [binary documentation comment] convention.
+
+	demo -flag=value
+
+[binary documentation comment]: https://go.dev/doc/comment#cmd
+
+  -x	test flag
